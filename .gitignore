@@ -1,0 +1,17 @@
+build/
+.cache/
+compile_commands.json
+*.o
+*.a
+*.so
+*.ko
+__pycache__/
+.pytest_cache/
+ui/node_modules/
+certs/
+*.pem
+*.srl
+core
+core.*
+firmware/mcu/build/
+deploy/uboot/boot.scr

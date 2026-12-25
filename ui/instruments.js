@@ -1,0 +1,17 @@
+const INSTRUMENTS = Object.freeze({
+  angleDecimals: 1,
+  altitudeDecimals: 1,
+  verticalSpeedDecimals: 2,
+  headingDecimals: 0,
+  rateDecimals: 1,
+  verticalSpeedLevelBandMps: 0.08,
+  verticalSpeedScaleMps: 3,
+  verticalSpeedWindowMs: 200,
+  verticalSpeedMinSpanS: 0.02,
+  altitudeStepM: 0.002,
+  verticalSpeedNeedleTauS: 0.08,
+  turnRollDeg: 2,
+  rollScaleLimitDeg: 60,
+  imuLinkOkHz: 40,
+  imuDropoutHz: 20,
+});

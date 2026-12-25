@@ -1,0 +1,13 @@
+[Unit]
+Description=Plane Companion OTA manager
+After=companiond.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/otad /var/lib/companion/incoming
+Environment=COMPANION_ROOT=/opt/companion
+Environment=COMPANION_IPC=/run/companion/ipc.sock
+Environment=COMPANION_RUN=/run/companion
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ clang-format clang-tidy cppcheck \
+            libgtest-dev googletest libmosquitto-dev libprotobuf-dev protobuf-compiler \
+            libssl-dev libsystemd-dev pkg-config gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+            python3-pytest nodejs gcc-arm-none-eabi libnewlib-arm-none-eabi gdb
+      - name: Format
+        run: |
+          find src tests firmware/mcu -type f \( -name '*.c' -o -name '*.h' -o -name '*.hpp' -o -name '*.cpp' \) \
+            ! -path 'firmware/mcu/third_party/*' -print0 \
+            | xargs -0 clang-format --dry-run --Werror
+      - name: Configure and test
+        run: |
+          cmake -S . -B build/host -G Ninja -DCOMPANION_BUILD_TESTS=ON
+          cmake --build build/host
+          ctest --test-dir build/host --output-on-failure
+      - name: ASan+UBSan
+        run: |
+          cmake -S . -B build/asan -G Ninja -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          cmake --build build/asan
+          ctest --test-dir build/asan --output-on-failure
+      - name: Static analysis
+        run: |
+          cmake -S . -B build/tidy -G Ninja -DCOMPANION_BUILD_TESTS=ON
+          cmake --build build/tidy
+          clang-tidy -p build/tidy src/c_parser/*.c src/daemon/*.cpp src/ota/*.cpp src/buses/*.c src/buses/*.cpp src/sensors/*.c src/sensors/*.cpp tests/unit/*.cpp tests/unit/*.c
+          cppcheck --error-exitcode=1 --enable=warning,performance,portability -I src/c_parser -I src/common -I src/daemon -I src/buses -I src/sensors src tests
+          python3 -m pytest tests/sil/test_parser_cli.py tests/sil/test_sensor_sim.py tests/sil/test_sensor_model.py tests/sil/test_plan_flight.py tests/sil/test_flight_view.py tests/sil/test_autopilot_path.py tests/sil/test_route_trail.py -q
+          make -C firmware/mcu
+          bash tools/gdb_crc_session.sh
+      - name: SBOM stub
+        run: |
+          mkdir -p build
+          printf 'SPDXVersion: SPDX-2.3\nDataLicense: CC0-1.0\nSPDXID: SPDXRef-DOCUMENT\nDocumentName: plane-companion\n' > build/sbom.spdx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: build/sbom.spdx

@@ -1,0 +1,17 @@
+[Unit]
+Description=Plane Companion telemetry daemon
+After=network.target
+
+[Service]
+Type=notify
+ExecStart=/opt/companion/current/companiond
+Restart=always
+WatchdogSec=5
+Environment=COMPANION_UART=/tmp/ttyIMU-companion
+Environment=COMPANION_CAN=vcan0
+Environment=COMPANION_IPC=/run/companion/ipc.sock
+Environment=COMPANION_RUN=/run/companion
+RuntimeDirectory=companion
+
+[Install]
+WantedBy=multi-user.target

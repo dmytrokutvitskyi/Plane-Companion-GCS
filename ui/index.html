@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Plane Companion GCS</title>
+  <link rel="preload" href="fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/B612-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=baro1">
+</head>
+<body>
+  <main class="console">
+    <header class="topbar">
+      <div>
+        <div class="brand">Plane Companion GCS</div>
+        <div class="hint">Live telemetry · all values read-only</div>
+      </div>
+      <div class="pills">
+        <span id="state" class="pill">INIT</span>
+        <span id="link" class="pill">LINK DOWN</span>
+        <span id="mqtt" class="pill">MQTT DOWN</span>
+        <span class="pill slot">SLOT <b id="slot">A</b></span>
+      </div>
+    </header>
+
+    <section class="modebar">
+      <div id="mode" class="mode">LEVEL</div>
+      <div class="chain">
+        <span id="chainImu">IMU --</span>
+        <span>CRC</span>
+        <span id="chainCrc">--</span>
+        <span id="chainState">INIT</span>
+        <span id="chainMqtt">MQTT</span>
+        <span id="chainGcs">GCS</span>
+      </div>
+    </section>
+
+    <section class="scenarios">
+      <span id="scNormal" class="scenario">NORMAL</span>
+      <span id="scCrc" class="scenario">CRC</span>
+      <span id="scDrop" class="scenario">DROPOUT</span>
+      <span id="scFail" class="scenario">FAILSAFE</span>
+      <span id="scBack" class="scenario">RECOVERED</span>
+    </section>
+
+    <section class="flight">
+      <div class="pfd">
+        <div class="panel-title">Primary flight display</div>
+        <div class="pfd-grid">
+          <div class="tape">
+            <div class="tape-label">ROLL</div>
+            <canvas id="rollScale" width="88" height="456"></canvas>
+          </div>
+          <div class="adi-wrap">
+            <canvas id="heading" width="456" height="56"></canvas>
+            <canvas id="adi" width="456" height="400"></canvas>
+          </div>
+          <div class="tape">
+            <div class="tape-label">ALT m</div>
+            <canvas id="altScale" width="88" height="456"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap">
+        <div class="panel-title">Autopilot flight view</div>
+        <canvas id="autopilot" width="420" height="456"></canvas>
+        <div class="ap-legend">
+          <span>Flown path</span>
+          <span id="vs">VS 0.0 m/s RO</span>
+          <span id="planName">No plan loaded</span>
+        </div>
+        <label class="plan-load">
+          <span>Load plan JSON</span>
+          <input id="planFile" type="file" accept=".json,application/json">
+        </label>
+        <button id="planRestart" class="plan-restart" type="button">Restart</button>
+      </div>
+    </section>
+
+    <section class="readouts">
+      <article class="sensor">
+        <span>Roll <em>RO</em></span>
+        <strong id="roll">0.0°</strong>
+      </article>
+      <article class="sensor">
+        <span>Pitch <em>RO</em></span>
+        <strong id="pitch">0.0°</strong>
+      </article>
+      <article class="sensor">
+        <span>Yaw <em>RO</em></span>
+        <strong id="yaw">0.0°</strong>
+      </article>
+      <article class="sensor">
+        <span>Altitude <em>RO</em></span>
+        <strong id="alt">0.0 m</strong>
+      </article>
+      <article class="sensor">
+        <span>IMU rate <em>RO</em></span>
+        <strong id="hz">0.0 Hz</strong>
+      </article>
+      <article class="sensor">
+        <span>Sequence <em>RO</em></span>
+        <strong id="seq">0</strong>
+      </article>
+      <article class="sensor">
+        <span>CRC errors <em>RO</em></span>
+        <strong id="crc">0</strong>
+      </article>
+      <article class="sensor">
+        <span>Dropped <em>RO</em></span>
+        <strong id="dropped">0</strong>
+      </article>
+      <article class="sensor">
+        <span>Uptime <em>RO</em></span>
+        <strong id="uptime">0 s</strong>
+      </article>
+      <article class="sensor">
+        <span>Baro <em>I2C</em></span>
+        <strong id="baro">--</strong>
+      </article>
+      <article class="sensor">
+        <span>SPI IMU <em>WHOAMI</em></span>
+        <strong id="spi">--</strong>
+      </article>
+    </section>
+  </main>
+  <script src="instruments.js?v=final"></script>
+  <script src="flight_view.js?v=chase2"></script>
+  <script src="autopilot_path.js?v=chase2"></script>
+  <script src="route_trail.js?v=trail2"></script>
+  <script src="app.js?v=trail2"></script>
+</body>
+</html>

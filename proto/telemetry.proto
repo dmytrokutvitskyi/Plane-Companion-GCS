@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package companion;
+
+message Telemetry {
+  uint32 seq = 1;
+  uint32 ts_ms = 2;
+  float roll = 3;
+  float pitch = 4;
+  float yaw = 5;
+  float altitude = 6;
+  string state = 7;
+  uint32 crc_errors = 8;
+  uint32 dropped_frames = 9;
+  uint32 uptime_s = 10;
+  string active_slot = 11;
+  float hz = 12;
+  bool mqtt_connected = 13;
+  float pressure_pa = 14;
+  float baro_altitude_m = 15;
+  float baro_temp_c = 16;
+  uint32 spi_whoami = 17;
+  bool baro_ok = 18;
+  bool spi_ok = 19;
+}
+
+message Status {
+  string state = 1;
+  uint32 crc_errors = 2;
+  uint32 dropped_frames = 3;
+  uint32 uptime_s = 4;
+  string active_slot = 5;
+  float hz = 6;
+  bool mqtt_connected = 7;
+}

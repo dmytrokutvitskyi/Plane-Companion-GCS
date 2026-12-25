@@ -1,0 +1,11 @@
+/dts-v1/;
+
+/ {
+	compatible = "plane,companion-qemu";
+	model = "Plane Companion mock IMU";
+
+	imu_mock {
+		compatible = "plane,imu-mock";
+		status = "okay";
+	};
+};
